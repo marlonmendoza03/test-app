@@ -1,5 +1,7 @@
 /// <reference types="jest" />
 import { render, screen, fireEvent } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import "@testing-library/jest-dom";
 import Login from "../../src/views/Login";
 import { AuthContext } from "../../src/hooks/authContext";
 import type { AuthContextType } from "../../src/common/types";
@@ -7,7 +9,12 @@ import type { AuthContextType } from "../../src/common/types";
 function renderLogin(authValue: AuthContextType) {
   return render(
     <AuthContext.Provider value={authValue}>
-      <Login />
+      <MemoryRouter initialEntries={["/login"]}>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/forms" element={<div>Forms grid</div>} />
+        </Routes>
+      </MemoryRouter>
     </AuthContext.Provider>,
   );
 }
@@ -56,9 +63,8 @@ describe("Login", () => {
     expect(alert.textContent).toContain("Something went wrong");
   });
 
-  it("shows a success alert when authenticated", () => {
+  it("redirects authenticated users to the Forms grid", () => {
     renderLogin({ ...baseAuth, status: "authenticated" });
-    const alert = screen.getByRole("alert");
-    expect(alert.textContent).toContain("You are signed in.");
+    expect(screen.getByText("Forms grid")).toBeInTheDocument();
   });
 });
