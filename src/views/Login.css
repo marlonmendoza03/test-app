@@ -1,0 +1,26 @@
+.login-page {
+  min-height: 70dvh;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+.login-card {
+  display: grid;
+  gap: 1rem;
+  width: min(24rem, 100%);
+  padding: 2rem;
+  margin: 0 auto;
+  text-align: left;
+  background: #17191d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+}
+
+.login-card__title {
+  margin: 0 !important;
+}
+
+.login-card__subtitle {
+  margin: 0 !important;
+}

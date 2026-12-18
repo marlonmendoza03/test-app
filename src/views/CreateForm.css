@@ -1,0 +1,21 @@
+.create-form-page {
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.create-form__header {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.create-form__header h1,
+.create-form__header p {
+  margin: 0;
+}
+
+.create-form-page > .MuiAlert-root {
+  align-items: center;
+}

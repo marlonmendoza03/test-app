@@ -1,0 +1,27 @@
+.form-detail-page {
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.form-detail__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.form-detail__header h1 {
+  margin: 0;
+}
+
+.form-detail-page > .MuiAlert-root {
+  min-height: 0;
+  align-items: center;
+}
+
+.form-detail-page > .MuiPaper-root {
+  width: 100%;
+}
